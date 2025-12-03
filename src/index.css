@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+/* Define a retro scrolling animation */
+@keyframes scroll-left {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: scroll-left 10s linear infinite;
+}
+
+body {
+  /* A classic 90s tiled background pattern */
+  background-color: #000033;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 20px 20px;
+  font-family: "Courier New", Courier, monospace;
+  color: #000;
+}
