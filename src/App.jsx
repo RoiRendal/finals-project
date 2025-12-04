@@ -1,35 +1,30 @@
-// src/App.jsx
 import { useState } from 'react';
 import Layout from './components/Layout';
 import Navbar from './components/Navbar';
 import Welcome from './components/Welcome';
 import CatWiki from './components/CatWiki';
 import Quiz from './components/Quiz';
-import { speciesList } from './data/moreCats'; // Import the data
+import { speciesList } from './data/moreCats';
 
 function App() {
   const [activePage, setActivePage] = useState('home');
 
   const renderContent = () => {
-    // 1. Check for static pages
     if (activePage === 'home') return <Welcome />;
     if (activePage === 'quiz') return <Quiz />;
 
-    // 2. Search for dynamic species data
     const speciesData = speciesList.find(s => s.id === activePage);
 
-    // 3. If found, render the Wiki with that data
     if (speciesData) {
       return <CatWiki data={speciesData} />;
     }
 
-    // 4. Fallback (404 Not Found style)
     return (
-      <div className="flex items-center justify-center h-full flex-col">
-        <h1 className="text-4xl font-bold text-red-600 blink">404 ERROR</h1>
-        <p>File not found on server.</p>
-        <button className="text-blue-800 underline mt-4" onClick={() => setActivePage('home')}>
-          Return Home
+      <div className="flex items-center justify-center h-full flex-col bg-black text-green-500 font-mono">
+        <h1 className="text-6xl font-bold animate-pulse">404</h1>
+        <p className="mt-4">THE PAGE YOU REQUESTED IS LOST IN CYBERSPACE.</p>
+        <button className="text-white underline mt-4" onClick={() => setActivePage('home')}>
+          [ CLICK TO RETURN ]
         </button>
       </div>
     );
@@ -38,7 +33,7 @@ function App() {
   return (
     <Layout>
       <Navbar setPage={setActivePage} activePage={activePage} />
-      <main className="flex-1 bg-gray-400 border-2 border-gray-600 border-t-black border-l-black p-1 shadow-inner h-full overflow-hidden relative">
+      <main className="flex-1 relative h-full overflow-hidden">
         {renderContent()}
       </main>
     </Layout>

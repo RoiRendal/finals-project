@@ -1,22 +1,61 @@
 @import "tailwindcss";
 
-/* Define a retro scrolling animation */
+@theme {
+  --font-retro: "Comic Sans MS", "Chalkboard SE", "Comic Neue", sans-serif;
+  --font-terminal: "Courier New", Courier, monospace;
+}
+
+/* 1. The Classic Space Background via CSS */
+body {
+  background-color: #000022;
+  background-image: 
+    radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+    radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+    radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+  background-size: 550px 550px, 350px 350px, 250px 250px; 
+  background-position: 0 0, 40px 60px, 130px 270px;
+  font-family: var(--font-retro);
+  overflow-x: hidden;
+}
+
+/* 2. Animations */
 @keyframes scroll-left {
   0% { transform: translateX(100%); }
   100% { transform: translateX(-100%); }
 }
-
 .animate-marquee {
-  animation: scroll-left 10s linear infinite;
+  animation: scroll-left 15s linear infinite;
 }
 
-body {
-  /* A classic 90s tiled background pattern */
-  background-color: #000033;
-  background-image: 
-    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 20px 20px;
-  font-family: "Courier New", Courier, monospace;
-  color: #000;
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes rainbow {
+  0% { color: red; }
+  15% { color: orange; }
+  30% { color: yellow; }
+  45% { color: green; }
+  60% { color: blue; }
+  75% { color: indigo; }
+  100% { color: violet; }
+}
+.animate-rainbow {
+  animation: rainbow 2s linear infinite;
+}
+
+/* 3. Retro Scrollbar */
+::-webkit-scrollbar {
+  width: 16px;
+  background: #c0c0c0;
+  border-left: 2px solid white;
+}
+::-webkit-scrollbar-thumb {
+  background: #000080;
+  border: 2px solid white;
+  box-shadow: inset 2px 2px 0 gray;
 }
