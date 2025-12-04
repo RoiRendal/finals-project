@@ -1,68 +1,44 @@
+// src/App.jsx
 import { useState } from 'react';
-import Layout from './components/layout';
+import Layout from './components/Layout';
 import Navbar from './components/Navbar';
 import Welcome from './components/Welcome';
 import CatWiki from './components/CatWiki';
 import Quiz from './components/Quiz';
-
-// Data for the wiki pages
-const catData = {
-  lion: {
-    name: "The Lion",
-    emoji: "🦁",
-    speed: "80 km/h",
-    habitat: "Grasslands",
-    status: "Vulnerable",
-    facts: [
-      "Lions are the only cats that live in groups called prides.",
-      "A lion's roar can be heard from 5 miles away.",
-      "Female lions do 90% of the hunting."
-    ]
-  },
-  tiger: {
-    name: "The Tiger",
-    emoji: "🐯",
-    speed: "65 km/h",
-    habitat: "Rainforests",
-    status: "Endangered",
-    facts: [
-      "Tigers are the largest wild cat species in the world.",
-      "Every tiger has a unique pattern of stripes, like a fingerprint.",
-      "Unlike most cats, tigers love to swim!"
-    ]
-  },
-  cheetah: {
-    name: "The Cheetah",
-    emoji: "🐆",
-    speed: "120 km/h",
-    habitat: "Savannahs",
-    status: "Vulnerable",
-    facts: [
-      "The cheetah is the fastest land animal.",
-      "They cannot roar; instead, they purr and chirp.",
-      "They have distinctive black 'tear marks' running from their eyes."
-    ]
-  }
-};
+import { speciesList } from './data/moreCats'; // Import the data
 
 function App() {
   const [activePage, setActivePage] = useState('home');
 
   const renderContent = () => {
-    switch (activePage) {
-      case 'home': return <Welcome />;
-      case 'quiz': return <Quiz />;
-      case 'lion': return <CatWiki data={catData.lion} />;
-      case 'tiger': return <CatWiki data={catData.tiger} />;
-      case 'cheetah': return <CatWiki data={catData.cheetah} />;
-      default: return <Welcome />;
+    // 1. Check for static pages
+    if (activePage === 'home') return <Welcome />;
+    if (activePage === 'quiz') return <Quiz />;
+
+    // 2. Search for dynamic species data
+    const speciesData = speciesList.find(s => s.id === activePage);
+
+    // 3. If found, render the Wiki with that data
+    if (speciesData) {
+      return <CatWiki data={speciesData} />;
     }
+
+    // 4. Fallback (404 Not Found style)
+    return (
+      <div className="flex items-center justify-center h-full flex-col">
+        <h1 className="text-4xl font-bold text-red-600 blink">404 ERROR</h1>
+        <p>File not found on server.</p>
+        <button className="text-blue-800 underline mt-4" onClick={() => setActivePage('home')}>
+          Return Home
+        </button>
+      </div>
+    );
   };
 
   return (
     <Layout>
-      <Navbar setPage={setActivePage} />
-      <main className="flex-1 bg-gray-400 border-2 border-gray-600 p-1 shadow-inner h-full overflow-hidden">
+      <Navbar setPage={setActivePage} activePage={activePage} />
+      <main className="flex-1 bg-gray-400 border-2 border-gray-600 border-t-black border-l-black p-1 shadow-inner h-full overflow-hidden relative">
         {renderContent()}
       </main>
     </Layout>

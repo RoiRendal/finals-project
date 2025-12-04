@@ -1,35 +1,57 @@
-const Navbar = ({ setPage }) => {
-  const links = [
-    { id: 'home', label: '🏠 Home Base' },
-    { id: 'lion', label: '🦁 The Lion' },
-    { id: 'tiger', label: '🐯 The Tiger' },
-    { id: 'cheetah', label: '🐆 The Cheetah' },
-    { id: 'quiz', label: '❓ Trivia Quiz' },
-  ];
+import { speciesList } from '../data/moreCats';
 
+const Navbar = ({ setPage, activePage }) => {
   return (
-    <aside className="w-full md:w-48 bg-gray-300 border-2 border-gray-500 p-2 flex flex-col gap-2 shrink-0">
-      <div className="text-center font-bold border-b-2 border-gray-500 mb-2 pb-1">
-        NAVIGATION
+    <aside className="w-full md:w-56 bg-gray-300 border-r-2 border-b-2 border-gray-500 border-t-white border-l-white p-2 flex flex-col gap-2 shrink-0 h-full overflow-y-auto">
+      <div className="text-center font-bold bg-blue-900 text-white mb-2 py-1 shadow-sm">
+        [ MAIN MENU ]
       </div>
-      {links.map((link) => (
-        <button
-          key={link.id}
-          onClick={() => setPage(link.id)}
-          className="bg-blue-100 hover:bg-yellow-200 text-blue-800 border-2 border-blue-800 p-1 text-left font-bold text-sm shadow-[2px_2px_0px_0px_rgba(0,0,255,0.5)] active:translate-y-1 active:shadow-none transition-all"
-        >
-          {link.label}
-        </button>
-      ))}
       
-      <div className="mt-auto pt-4 text-center">
-        <div className="text-xs mb-1">Visitors:</div>
-        <div className="bg-black text-red-500 font-mono border-2 border-gray-500 inline-block px-2 py-1">
-          09284
-        </div>
-      </div>
+      {/* Static Links */}
+      <NavButton 
+        label="🏠 Home Base" 
+        onClick={() => setPage('home')} 
+        isActive={activePage === 'home'} 
+      />
+      
+      <div className="border-b border-gray-500 my-1"></div>
+      
+      {/* Dynamic Links from Data File */}
+      {speciesList.map((animal) => (
+        <NavButton
+          key={animal.id}
+          label={animal.navLabel}
+          onClick={() => setPage(animal.id)}
+          isActive={activePage === animal.id}
+        />
+      ))}
+
+      <div className="border-b border-gray-500 my-1"></div>
+
+      {/* Static Quiz Link */}
+      <NavButton 
+        label="❓ Trivia Quiz" 
+        onClick={() => setPage('quiz')} 
+        isActive={activePage === 'quiz'} 
+      />
     </aside>
   );
 };
+
+// Helper component to keep code clean
+const NavButton = ({ label, onClick, isActive }) => (
+  <button
+    onClick={onClick}
+    className={`
+      w-full text-left px-2 py-1 border-2 font-bold text-sm transition-all
+      ${isActive 
+        ? 'bg-blue-800 text-white border-white border-inset' 
+        : 'bg-gray-200 text-black border-gray-400 border-outset hover:bg-white hover:text-blue-800'
+      }
+    `}
+  >
+    {label}
+  </button>
+);
 
 export default Navbar;
