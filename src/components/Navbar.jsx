@@ -4,8 +4,7 @@ const Navbar = ({ setPage, activePage }) => {
   return (
     <aside className="w-full md:w-64 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] bg-blue-100 border-b-4 md:border-b-0 md:border-r-4 border-black p-4 flex flex-col gap-3 shrink-0 h-auto max-h-48 md:max-h-full md:h-full overflow-y-auto">
       
-      {/* ... (Keep the content inside exactly the same) ... */}
-       <div className="text-center border-4 border-double border-blue-800 bg-yellow-300 p-2 mb-2 rotate-1 shadow-lg">
+      <div className="text-center border-4 border-double border-blue-800 bg-yellow-300 p-2 mb-2 rotate-1 shadow-lg">
         <h2 className="font-bold text-red-600 text-xl animate-pulse">NAVIGATION</h2>
       </div>
 
@@ -37,7 +36,14 @@ const Navbar = ({ setPage, activePage }) => {
         color="bg-cyan-300"
       />
 
-      {/* Hit Counter */}
+      {/* NEW GALLERY BUTTON */}
+      <NavButton 
+        label="📸 PHOTO GALLERY" 
+        onClick={() => setPage('gallery')} 
+        isActive={activePage === 'gallery'} 
+        color="bg-purple-300"
+      />
+
       <div className="mt-auto pt-6 text-center">
         <div className="text-xs font-bold mb-1">YOU ARE VISITOR NUMBER:</div>
         <div className="bg-black text-red-600 font-mono text-lg border-4 border-gray-400 inline-block px-3 tracking-widest shadow-inner">
