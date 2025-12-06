@@ -12,22 +12,29 @@ const CatWiki = ({ data }) => {
 
   const makeId = (text) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
 
+  // --- NEW LOGIC: EXTRACT STATUS DYNAMICALLY ---
+  // 1. Find the block with type 'stats'
+  const statsBlock = data.content.find(block => block.type === 'stats');
+  
+  // 2. Get the specific text, or default to 'UNKNOWN' if missing
+  const conservationStatus = statsBlock?.data["Conservation Status"] || "UNKNOWN";
+
   return (
     <div 
       ref={topRef}
       className="w-full h-full overflow-y-auto bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] bg-white scroll-smooth relative"
     >
       
-      {/* 1. STICKY MARQUEE (Z-INDEX HIGH) */}
+      {/* 1. UPDATED DYNAMIC MARQUEE */}
       <div className="bg-black text-green-400 border-b-4 border-black p-1 overflow-hidden whitespace-nowrap shrink-0 sticky top-0 z-50 shadow-md">
         <div className="animate-marquee font-mono text-sm">
-          +++ ACCESSING ARCHIVE: {data.name.toUpperCase()} +++ STATUS: VULNERABLE +++ SOURCE: WIKIPEDIA_PDF_DEC_2025.TXT +++
+          +++ ACCESSING ARCHIVE: {data.name.toUpperCase()} +++ STATUS: {conservationStatus.toUpperCase()} +++ SOURCE: WIKIPEDIA_PDF_DEC_2025.TXT +++
         </div>
       </div>
 
       <div className="p-4 md:p-8 max-w-7xl mx-auto">
         
-        {/* 2. TITLE SECTION */}
+        
         <div className="flex flex-col md:flex-row gap-6 items-center mb-8 border-b-4 border-double border-gray-400 pb-6">
           <div className="relative group">
             <div className="text-8xl md:text-9xl bg-gradient-to-br from-yellow-200 to-white border-4 border-black shadow-[8px_8px_0px_maroon] p-4 rotate-3 transition-transform group-hover:rotate-0">
