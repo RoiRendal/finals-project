@@ -1,6 +1,15 @@
+import { useState } from 'react';
 import { speciesList } from '../data/moreCats';
 
 const Navbar = ({ setPage, activePage }) => {
+  const [searchTerm, setSearchTerm] = useState("");
+
+  /* Filter the list based on what the user types */
+  const filteredSpecies = speciesList.filter(animal => 
+    animal.navLabel.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    animal.name.toLowerCase().includes(searchTerm.toLowerCase())
+  );
+
   return (
     <aside className="w-full md:w-64 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] bg-blue-100 border-b-4 md:border-b-0 md:border-r-4 border-black p-4 flex flex-col gap-3 shrink-0 h-auto max-h-48 md:max-h-full md:h-full overflow-y-auto">
       
@@ -15,17 +24,37 @@ const Navbar = ({ setPage, activePage }) => {
         color="bg-green-300"
       />
       
-      <div className="text-center text-blue-500 font-bold my-1 tracking-widest text-xs">~*~ SPECIES ~*~</div>
+      <div className="text-center text-blue-500 font-bold my-1 tracking-widest text-xs">~*~ SPECIES DATABASE ~*~</div>
       
-      {speciesList.map((animal) => (
-        <NavButton
-          key={animal.id}
-          label={animal.navLabel}
-          onClick={() => setPage(animal.id)}
-          isActive={activePage === animal.id}
-          color="bg-pink-300"
+      {/* SEARCH BAR */}
+      <div className="bg-gray-200 p-1 border-2 border-gray-500 border-outset">
+        <input 
+          type="text" 
+          placeholder="🔎 Find a cat..." 
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          className="w-full border-2 border-gray-600 border-inset p-1 font-mono text-xs bg-white text-black focus:bg-yellow-50 outline-none placeholder:text-gray-400"
         />
-      ))}
+      </div>
+
+      {/* RENDER FILTERED LIST */}
+      <div className="flex flex-col gap-2">
+        {filteredSpecies.length > 0 ? (
+          filteredSpecies.map((animal) => (
+            <NavButton
+              key={animal.id}
+              label={animal.navLabel}
+              onClick={() => setPage(animal.id)}
+              isActive={activePage === animal.id}
+              color="bg-pink-300"
+            />
+          ))
+        ) : (
+          <div className="text-xs font-mono text-red-600 text-center border border-red-600 bg-red-100 p-1">
+            ERROR: SPECIES_NOT_FOUND
+          </div>
+        )}
+      </div>
 
       <div className="text-center text-blue-500 font-bold my-1 tracking-widest text-xs">~*~ EXTRAS ~*~</div>
 
@@ -36,7 +65,6 @@ const Navbar = ({ setPage, activePage }) => {
         color="bg-cyan-300"
       />
 
-      {/* NEW GALLERY BUTTON */}
       <NavButton 
         label="📸 PHOTO GALLERY" 
         onClick={() => setPage('gallery')} 
@@ -51,11 +79,13 @@ const Navbar = ({ setPage, activePage }) => {
         color="bg-orange-300"
       />
 
+      {/* Hit Counter */}
       <div className="mt-auto pt-6 text-center">
         <div className="text-xs font-bold mb-1">YOU ARE VISITOR NUMBER:</div>
         <div className="bg-black text-red-600 font-mono text-lg border-4 border-gray-400 inline-block px-3 tracking-widest shadow-inner">
           014832
         </div>
+        <div className="mt-2 text-[10px] text-blue-800 underline cursor-pointer">Email Webmaster</div>
       </div>
     </aside>
   );
