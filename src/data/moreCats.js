@@ -359,5 +359,97 @@ export const speciesList = [
         }
       }
     ]
+  },
+  {
+    id: 'jaguar',
+    name: 'The Jaguar',
+    scientificName: 'Panthera onca',
+    navLabel: '🐆 The Jaguar',
+    emoji: '🐆',
+    content: [
+      {
+        type: 'intro',
+        text: 'The jaguar (Panthera onca) is the largest cat species in the Americas and the third-largest in the world. It is a compact, muscular swimmer known for its beautiful coat of rosettes and immense strength.'
+      },
+      {
+        type: 'stats',
+        data: {
+          "Conservation Status": "Near Threatened (IUCN)",
+          "Weight": "56 – 96 kg (up to 158 kg recorded)",
+          "Bite Force": "2000 PSI (Strongest of all cats relative to size)",
+          "Range": "Mexico to Argentina (rarely USA)",
+          "Diet": "85+ species including Caimans & Turtles"
+        }
+      },
+
+      // --- ETYMOLOGY ---
+      { type: 'header', text: 'Etymology' },
+      {
+        type: 'paragraph',
+        text: 'The word "jaguar" comes from the Tupi-Guarani word "yaguara", which translates to "wild beast that overcomes its prey at a bound".'
+      },
+
+      // --- APPEARANCE ---
+      { type: 'header', text: 'Appearance & Anatomy' },
+      {
+        type: 'paragraph',
+        text: 'Jaguars are often confused with leopards, but they are stockier, more muscular, and have a shorter tail. The key difference is in the spots: Jaguar "rosettes" have smaller spots *inside* the rings, whereas leopards do not.'
+      },
+      {
+        type: 'sub-header',
+        text: 'The "Black Panther"'
+      },
+      {
+        type: 'paragraph',
+        text: 'Melanism (black coat) is more common in jaguars than other cats (about 6% of the population). They are popularly called "black panthers". However, they are not a separate species, and if you look closely in the sunlight, you can still see their spots!'
+      },
+
+      // --- HUNTING ---
+      { type: 'header', text: 'Hunting: The Skull Crusher' },
+      {
+        type: 'warning',
+        text: 'UNIQUE KILLING METHOD'
+      },
+      {
+        type: 'paragraph',
+        text: 'While most big cats kill by suffocating prey with a throat bite, the jaguar employs a unique method: it bites directly through the skull between the ears to deliver a fatal blow to the brain.'
+      },
+      {
+        type: 'quote',
+        text: 'The jaguar\'s powerful bite allows it to pierce the carapaces of turtles and tortoises, and the thick skin of caimans.',
+        source: 'Wikipedia (2025)'
+      },
+      {
+        type: 'paragraph',
+        text: 'They are also excellent swimmers. Unlike most cats who avoid water, jaguars will dive into rivers to hunt fish or attack anacondas.'
+      },
+
+      // --- ECOLOGY ---
+      { type: 'header', text: 'Behavior & Habitat' },
+      {
+        type: 'paragraph',
+        text: 'The jaguar is a solitary, stalk-and-ambush predator. It is a "keystone species", meaning it plays a critical role in stabilizing ecosystems by regulating prey populations.'
+      },
+      {
+        type: 'paragraph',
+        text: 'Historically, their range extended into the Southwestern United States (Arizona, New Mexico, Texas). The last female in the US was shot in 1963, but male jaguars (like the famous "El Jefe") are occasionally spotted crossing the border from Mexico.'
+      },
+
+      // --- CULTURE ---
+      { type: 'header', text: 'Cultural Significance' },
+      {
+        type: 'paragraph',
+        text: 'In pre-Columbian Americas, the jaguar was a symbol of power and strength.'
+      },
+      {
+        type: 'list',
+        title: 'Ancient Civilizations',
+        items: [
+            'Aztec: The "Jaguar Warriors" were an elite military class who wore jaguar skins.',
+            'Maya: The jaguar was associated with the underworld and the night sun.',
+            'Moche (Peru): Often depicted the jaguar as a symbol of power in their ceramics.'
+        ]
+      }
+    ]
   }
 ];

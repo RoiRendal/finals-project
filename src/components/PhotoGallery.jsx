@@ -1,13 +1,12 @@
-// src/components/PhotoGallery.jsx
 import { useState, useEffect, useRef } from 'react';
 
-// Images
-import tigerImg from '../assets/cats/tiger.png';
-import lionImg from '../assets/cats/lion.png';
-import jaguarImg from '../assets/cats/jaguar.png';
-import cougarImg from '../assets/cats/cougar.png';
-import snowLeoImg from '../assets/cats/snow_leopard.png';
-import cheetahImg from '../assets/cats/cheetah.png';
+/* Images */
+import tigerImg from '../assets/cats/photo_gallery/tiger.png';
+import lionImg from '../assets/cats/photo_gallery/lion.png';
+import jaguarImg from '../assets/cats/photo_gallery/jaguar.png';
+import cougarImg from '../assets/cats/photo_gallery/cougar.png';
+import snowLeoImg from '../assets/cats/photo_gallery/snow_leopard.png';
+import cheetahImg from '../assets/cats/photo_gallery/cheetah.png';
 
 const INITIAL_CATS = [
   { id: 1, src: tigerImg, alt: "Cool Tiger" },
@@ -21,22 +20,24 @@ const INITIAL_CATS = [
 const PhotoGallery = () => {
   const containerRef = useRef(null);
 
-  // 1. STATE: Responsive Spawning Logic
+  /* STATE: Responsive Spawning Logic */
   const [stickers, setStickers] = useState(() => {
     // Check available width/height (fallback to standard desktop size if unavailable)
     const winW = typeof window !== 'undefined' ? window.innerWidth : 800;
     const winH = typeof window !== 'undefined' ? window.innerHeight : 600;
 
-    // Logic: 
-    // - On mobile (<768), spawn within a smaller width.
-    // - On desktop, use more space.
-    // - Subtract padding (150px) to prevent spawning on the scrollbar edge.
+    /*
+    Logic: 
+    - On mobile (<768), spawn within a smaller width.
+    - On desktop, use more space.
+    - Subtract padding (150px) to prevent spawning on the scrollbar edge.
+    */
     const spawnW = winW < 768 ? winW - 50 : winW - 200;
-    const spawnH = winH < 600 ? 400 : winH - 300; // Keep them in the upper/middle area initially
+    const spawnH = winH < 600 ? 400 : winH - 300; /* Keep them in the upper/middle area initially */
 
     return INITIAL_CATS.map(cat => ({
       ...cat,
-      // Ensure X is at least 10px, max spawnW
+      /* Ensure X is at least 10px, max spawnW */
       x: Math.random() * (Math.max(spawnW, 200)) + 10, 
       y: Math.random() * (Math.max(spawnH, 200)) + 10, 
       rotate: Math.random() * 60 - 30,
