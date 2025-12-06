@@ -7,6 +7,7 @@ import lionImg from '../assets/cats/lion.png';
 import jaguarImg from '../assets/cats/jaguar.png';
 import cougarImg from '../assets/cats/cougar.png';
 import snowLeoImg from '../assets/cats/snow_leopard.png';
+import cheetahImg from '../assets/cats/cheetah.png';
 
 const INITIAL_CATS = [
   { id: 1, src: tigerImg, alt: "Cool Tiger" },
@@ -14,6 +15,7 @@ const INITIAL_CATS = [
   { id: 3, src: jaguarImg, alt: "Spotted Jaguar" },
   { id: 4, src: cougarImg, alt: "Mountain Lion" },
   { id: 5, src: snowLeoImg, alt: "Snow Leopard" },
+  { id: 6, src: cheetahImg, alt: "Speedy Cheetah" },
 ];
 
 const PhotoGallery = () => {

@@ -1,196 +1,187 @@
-// src/components/CatWiki.jsx
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useEffect } from 'react';
 
 const CatWiki = ({ data }) => {
-  const scrollContainerRef = useRef(null);
-  const [showToc, setShowToc] = useState(true);
+  const topRef = useRef(null);
 
-  // Auto-scroll to top when data changes (e.g. switching from Lion to Tiger)
+  // Scroll to top when data changes
   useEffect(() => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'instant' });
+    if (topRef.current) {
+      topRef.current.scrollTop = 0;
     }
   }, [data.id]);
 
-  const scrollToTop = () => {
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  // Generate Table of Contents based on 'header' blocks
-  const tocItems = data.content
-    .map((block, index) => block.type === 'header' ? { text: block.text, id: `sec-${index}` } : null)
-    .filter(Boolean);
+  const makeId = (text) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
 
   return (
     <div 
-      ref={scrollContainerRef}
-      className="w-full h-full overflow-y-auto bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] bg-white scroll-smooth"
+      ref={topRef}
+      className="w-full h-full overflow-y-auto bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] bg-white scroll-smooth relative"
     >
       
-      {/* Marquee Header */}
-      <div className="bg-black text-green-400 border-b-4 border-black p-1 overflow-hidden whitespace-nowrap sticky top-0 z-50">
+      {/* 1. STICKY MARQUEE (Z-INDEX HIGH) */}
+      <div className="bg-black text-green-400 border-b-4 border-black p-1 overflow-hidden whitespace-nowrap shrink-0 sticky top-0 z-50 shadow-md">
         <div className="animate-marquee font-mono text-sm">
-          +++ ENCYCLOPEDIA ENTRY: {data.name.toUpperCase()} +++ SOURCE: WIKIPEDIA_ARCHIVE_2025.PDF +++ STATUS: {data.status.toUpperCase()} +++
+          +++ ACCESSING ARCHIVE: {data.name.toUpperCase()} +++ STATUS: VULNERABLE +++ SOURCE: WIKIPEDIA_PDF_DEC_2025.TXT +++
         </div>
       </div>
 
-      <div className="p-4 md:p-8 max-w-5xl mx-auto">
+      <div className="p-4 md:p-8 max-w-7xl mx-auto">
         
-        {/* Title Section */}
-        <div className="flex flex-col md:flex-row gap-6 items-start mb-8 border-b-4 border-double border-gray-400 pb-6">
-          <div className="text-8xl bg-gradient-to-br from-yellow-200 to-white border-4 border-outset border-gray-400 p-2 shadow-xl">
-            {data.emoji}
+        {/* 2. TITLE SECTION */}
+        <div className="flex flex-col md:flex-row gap-6 items-center mb-8 border-b-4 border-double border-gray-400 pb-6">
+          <div className="relative group">
+            <div className="text-8xl md:text-9xl bg-gradient-to-br from-yellow-200 to-white border-4 border-black shadow-[8px_8px_0px_maroon] p-4 rotate-3 transition-transform group-hover:rotate-0">
+              {data.emoji}
+            </div>
+            <div className="absolute -bottom-2 -right-2 bg-red-600 text-white text-xs px-2 border border-black font-mono animate-bounce">
+              NEW!
+            </div>
           </div>
-          <div className="flex-1">
-            <h1 className="text-5xl md:text-7xl font-bold text-blue-900 drop-shadow-[3px_3px_0px_rgba(0,0,0,0.2)] font-retro">
+          
+          <div className="text-center md:text-left flex-1">
+            <h1 className="text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-yellow-600 to-red-800 drop-shadow-[2px_2px_0px_rgba(0,0,0,1)] font-serif">
               {data.name}
             </h1>
-            <div className="font-serif italic text-xl text-gray-600 mt-2">
-              (Scientific Name: {data.scientificName})
-            </div>
-            <div className="mt-4 flex gap-2">
-               <span className="bg-red-600 text-white px-2 py-1 font-bold border-2 border-black shadow-[2px_2px_0px_black] text-xs">
-                 Status: {data.status}
-               </span>
-               <span className="bg-blue-600 text-white px-2 py-1 font-bold border-2 border-black shadow-[2px_2px_0px_black] text-xs">
-                 Range: {data.range}
-               </span>
+            <p className="text-xl italic font-serif text-gray-600 mt-2">"{data.scientificName}"</p>
+            <div className="flex gap-2 mt-4 justify-center md:justify-start">
+              <span className="bg-blue-800 text-white px-2 py-1 border-2 border-blue-300 text-xs font-mono">
+                Kingdom: Animalia
+              </span>
+              <span className="bg-blue-800 text-white px-2 py-1 border-2 border-blue-300 text-xs font-mono">
+                Class: Mammalia
+              </span>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-8">
+        {/* 3. TWO-COLUMN LAYOUT (Text Left, Sticky TOC Right) */}
+        <div className="flex flex-col xl:flex-row gap-8 relative">
           
-          {/* LEFT: Main Article */}
-          <div className="flex-1 space-y-6">
+          {/* COLUMN A: MAIN CONTENT (Takes up remaining space) */}
+          <div className="flex-1 order-2 xl:order-1 space-y-6 text-gray-800 min-w-0">
             {data.content.map((block, index) => {
               switch (block.type) {
                 case 'intro':
                   return (
-                    <div key={index} className="first-letter:text-5xl first-letter:font-bold first-letter:text-blue-900 first-letter:float-left first-letter:mr-2 text-justify font-serif text-lg leading-relaxed">
+                    <div key={index} className="first-letter:text-5xl first-letter:font-bold first-letter:float-left first-letter:mr-2 first-letter:text-red-800 font-serif text-lg leading-relaxed text-justify mb-6">
                       {block.text}
+                    </div>
+                  );
+
+                case 'header':
+                  return (
+                    <div key={index} id={makeId(block.text)} className="mt-12 mb-4 scroll-mt-24 border-b-4 border-gray-800">
+                      <h2 className="text-2xl md:text-3xl font-bold text-[#003366] mb-1 flex items-center gap-2 bg-yellow-200 inline-block px-2 transform -skew-x-6">
+                        {block.text}
+                      </h2>
+                    </div>
+                  );
+
+                case 'sub-header':
+                  return (
+                    <h3 key={index} className="text-xl font-bold text-black mt-6 mb-2 font-mono bg-gray-200 inline-block px-2 border-l-4 border-gray-500 shadow-sm">
+                      {block.text}
+                    </h3>
+                  );
+
+                case 'paragraph':
+                  return (
+                    <p key={index} className="text-justify font-sans leading-7 mb-2 text-sm md:text-base">
+                      {block.text}
+                    </p>
+                  );
+
+                case 'quote':
+                  return (
+                    <blockquote key={index} className="bg-white border-4 border-double border-blue-800 p-4 my-4 font-serif italic text-gray-700 text-center shadow-[6px_6px_0px_rgba(0,0,0,0.2)]">
+                      "{block.text}"
+                      {block.source && <div className="text-xs font-bold not-italic mt-2 text-red-800">SOURCE: {block.source}</div>}
+                    </blockquote>
+                  );
+
+                case 'warning':
+                  return (
+                    <div key={index} className="bg-red-100 border-2 border-red-600 p-2 my-4 flex gap-4 items-center animate-pulse shadow-[4px_4px_0px_red]">
+                      <div className="text-3xl">⚠</div>
+                      <div className="font-bold text-red-900 text-sm font-mono">{block.text}</div>
                     </div>
                   );
 
                 case 'stats':
                   return (
-                    <fieldset key={index} className="border-2 border-black bg-gray-100 p-4 shadow-[4px_4px_0px_gray]">
-                      <legend className="bg-blue-800 text-white px-2 font-bold font-mono">📊 VITAL_STATISTICS</legend>
-                      <table className="w-full text-sm font-mono border-collapse">
+                    <div key={index} className="bg-[#c0c0c0] border-t-2 border-l-2 border-white border-b-2 border-r-2 border-black p-1 my-6 shadow-lg max-w-md mx-auto">
+                      <div className="bg-blue-800 text-white font-bold text-center py-1 mb-1 font-mono text-sm">
+                        📊 STAT_BLOCK.EXE
+                      </div>
+                      <table className="w-full text-left font-mono text-xs md:text-sm bg-white border border-gray-500">
                         <tbody>
-                          {Object.entries(block.data).map(([k, v], i) => (
-                            <tr key={k} className={i % 2 === 0 ? "bg-white" : "bg-gray-200"}>
-                              <td className="border border-gray-400 p-1 font-bold text-blue-900">{k}</td>
-                              <td className="border border-gray-400 p-1">{v}</td>
+                          {Object.entries(block.data).map(([key, value], i) => (
+                            <tr key={key} className={i % 2 === 0 ? "bg-gray-100" : "bg-white"}>
+                              <td className="p-2 border border-gray-400 font-bold text-blue-900 w-1/3 align-top">{key}</td>
+                              <td className="p-2 border border-gray-400 text-black">{value}</td>
                             </tr>
                           ))}
                         </tbody>
                       </table>
-                    </fieldset>
-                  );
-
-                case 'header':
-                  return (
-                    <div key={index} id={`sec-${index}`} className="scroll-mt-16">
-                      <h2 className="text-2xl font-bold bg-gradient-to-r from-blue-800 to-blue-600 text-white px-4 py-1 mt-8 mb-4 border-l-8 border-yellow-400 shadow-md flex items-center gap-2">
-                        <span>📂</span> {block.text}
-                      </h2>
                     </div>
                   );
-
-                case 'paragraph':
-                  return <p key={index} className="text-justify font-serif leading-7 mb-2 text-gray-800">{block.text}</p>;
 
                 case 'list':
                   return (
-                    <div key={index} className="bg-yellow-50 border border-yellow-200 p-4 ml-4">
-                      {block.title && <h3 className="font-bold underline mb-2">{block.title}</h3>}
-                      <ul className="list-disc pl-5 space-y-1 font-bold text-sm text-gray-800">
-                        {block.items.map((item, i) => <li key={i}>{item}</li>)}
+                    <div key={index} className="bg-yellow-50 border-2 border-black p-4 ml-4 md:ml-8 shadow-[4px_4px_0px_black]">
+                      {block.title && <h4 className="font-bold underline mb-2 text-sm uppercase text-yellow-800">{block.title}</h4>}
+                      <ul className="list-square pl-5 space-y-1 text-sm font-bold text-blue-900">
+                        {block.items.map((item, i) => (
+                          <li key={i}>{item}</li>
+                        ))}
                       </ul>
                     </div>
                   );
-
-                case 'image':
-                  return (
-                    <div key={index} className="my-6 border-4 border-outset border-gray-300 bg-gray-200 p-1 w-full md:w-3/4 mx-auto">
-                      <div className="bg-black h-48 md:h-64 w-full flex items-center justify-center text-gray-500 overflow-hidden relative group">
-                        {/* Placeholder for real images since we don't have files */}
-                        <div className="absolute inset-0 bg-gray-800 flex items-center justify-center text-4xl">
-                            {block.altEmoji || "📷"}
-                        </div>
-                        <span className="relative z-10 font-mono text-xs text-white bg-black/50 px-2">
-                            [IMG: {block.src}]
-                        </span>
-                      </div>
-                      <div className="text-center font-mono text-xs p-2 bg-gray-100 border-t border-gray-400">
-                        {block.caption}
-                      </div>
-                    </div>
-                  );
-                
-                case 'quote':
-                   return (
-                     <blockquote key={index} className="border-l-4 border-blue-800 pl-4 italic text-gray-600 my-4 bg-gray-50 p-2">
-                       "{block.text}"
-                     </blockquote>
-                   );
-
                 default: return null;
               }
             })}
-             {/* Footer Citation */}
-            <div className="mt-12 pt-4 border-t-2 border-gray-400 text-xs text-gray-500 font-mono">
-                <p>REFERENCES:</p>
-                <p>1. Wikipedia Contributors, "Lion," Wikipedia, The Free Encyclopedia.</p>
-                <p>2. Schaller, G. B. (1972). The Serengeti Lion.</p>
-                <div className="mt-2 text-center">
-                    <button onClick={scrollToTop} className="text-blue-800 underline font-bold cursor-pointer hover:bg-yellow-200 px-2">
-                        [▲ RETURN TO TOP]
-                    </button>
+          </div>
+
+          {/* COLUMN B: STICKY TOC (On Desktop) */}
+          <div className="xl:w-64 shrink-0 order-1 xl:order-2">
+            <div className="sticky top-12">
+               <div className="bg-[#FFFFCC] border-2 border-blue-800 p-2 shadow-[8px_8px_0px_rgba(0,0,0,0.5)]">
+                <div className="bg-blue-800 text-white font-bold text-center mb-2 text-sm font-mono py-1 border border-white">
+                  [ QUICK_NAV ]
                 </div>
+                <div className="border border-blue-300 p-2 bg-white h-auto max-h-[60vh] overflow-y-auto custom-scrollbar">
+                  <ul className="text-xs font-bold font-mono space-y-2">
+                    {data.content.filter(b => b.type === 'header').map((block, i) => (
+                      <li key={i} className="flex gap-2">
+                        <span className="text-red-500">&gt;</span>
+                        <a 
+                          href={`#${makeId(block.text)}`} 
+                          className="text-blue-700 hover:bg-blue-600 hover:text-white block w-full truncate transition-colors"
+                        >
+                          {block.text.toUpperCase()}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-2 text-[10px] text-center font-mono text-gray-500">
+                  © 2025 CAT_WIKI
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* RIGHT: Sidebar / TOC (Hidden on mobile, sticky on desktop) */}
-          <div className="hidden lg:block w-64 shrink-0">
-             <div className="sticky top-12 border-4 border-outset border-gray-300 bg-gray-200 shadow-[8px_8px_0px_rgba(0,0,0,0.5)]">
-                <div 
-                    className="bg-blue-800 text-white font-bold p-1 px-2 cursor-pointer flex justify-between items-center"
-                    onClick={() => setShowToc(!showToc)}
-                >
-                    <span>CONTENTS.TXT</span>
-                    <span>{showToc ? '▼' : '▲'}</span>
-                </div>
-                {showToc && (
-                    <div className="p-2 bg-white border-t-2 border-gray-400 max-h-[70vh] overflow-y-auto">
-                        <ul className="space-y-1 font-mono text-xs">
-                            {tocItems.map((item) => (
-                                <li key={item.id}>
-                                    <button 
-                                        onClick={() => scrollToSection(item.id)}
-                                        className="text-blue-800 hover:underline hover:bg-yellow-200 text-left w-full truncate"
-                                    >
-                                        {item.text}
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                )}
-             </div>
-          </div>
-
         </div>
+      </div>
+      
+      {/* Footer Nav */}
+      <div className="text-center py-8 bg-gray-100 border-t-2 border-gray-400 mt-8">
+        <button 
+          onClick={() => topRef.current.scrollTo({ top: 0, behavior: 'smooth' })} 
+          className="text-blue-800 font-bold hover:bg-yellow-300 px-4 py-1 border-2 border-blue-800 shadow-[4px_4px_0px_black] active:translate-y-1 active:shadow-none transition-all"
+        >
+          [▲ RETURN TO TOP]
+        </button>
       </div>
     </div>
   );

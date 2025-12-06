@@ -44,6 +44,13 @@ const Navbar = ({ setPage, activePage }) => {
         color="bg-purple-300"
       />
 
+      <NavButton 
+        label="✎ GUESTBOOK" 
+        onClick={() => setPage('guestbook')} 
+        isActive={activePage === 'guestbook'} 
+        color="bg-orange-300"
+      />
+
       <div className="mt-auto pt-6 text-center">
         <div className="text-xs font-bold mb-1">YOU ARE VISITOR NUMBER:</div>
         <div className="bg-black text-red-600 font-mono text-lg border-4 border-gray-400 inline-block px-3 tracking-widest shadow-inner">

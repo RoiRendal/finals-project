@@ -4,7 +4,8 @@ import Navbar from './components/Navbar';
 import Welcome from './components/Welcome';
 import CatWiki from './components/CatWiki';
 import Quiz from './components/Quiz';
-import PhotoGallery from './components/PhotoGallery'; // <--- IMPORT THIS
+import PhotoGallery from './components/PhotoGallery';
+import Guestbook from './components/Guestbook';
 import { speciesList } from './data/moreCats';
 
 function App() {
@@ -14,7 +15,8 @@ function App() {
     switch (activePage) {
         case 'home': return <Welcome />;
         case 'quiz': return <Quiz />;
-        case 'gallery': return <PhotoGallery />; // <--- ADD THIS
+        case 'gallery': return <PhotoGallery />;
+        case 'guestbook': return <Guestbook />;
         default: 
             // Check dynamic species
             const speciesData = speciesList.find(s => s.id === activePage);
