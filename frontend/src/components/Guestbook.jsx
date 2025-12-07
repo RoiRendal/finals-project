@@ -4,57 +4,88 @@ const Guestbook = () => {
   const [entries, setEntries] = useState([]);
   const [name, setName] = useState('');
   const [message, setMessage] = useState('');
+  
+  // UI States for Feedback
+  const [status, setStatus] = useState('IDLE'); // IDLE, LOADING, SUCCESS, ERROR
+  const [errorMsg, setErrorMsg] = useState('');
 
-  /* Read from LocalStorage when component mounts */
+  // 1. FETCH (GET): Load messages from Database
   useEffect(() => {
-    const savedData = localStorage.getItem('bigCatsGuestbook');
-    if (savedData) {
-      setEntries(JSON.parse(savedData));
-    }
+    const fetchEntries = async () => {
+      try {
+        const res = await fetch('http://localhost:5000/api/guestbook');
+        const data = await res.json();
+        setEntries(data);
+      } catch (err) {
+        console.error("Guestbook load error:", err);
+      }
+    };
+    fetchEntries();
   }, []);
 
-  /* Write to LocalStorage whenever 'entries' changes */
-  useEffect(() => {
-    localStorage.setItem('bigCatsGuestbook', JSON.stringify(entries));
-  }, [entries]);
-
-  const handleSubmit = (e) => {
+  // 2. SUBMIT (POST): Send new message to Database
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!name.trim() || !message.trim()) return;
 
+    setStatus('LOADING');
+
     const newEntry = {
-      id: Date.now(),
       name: name,
       message: message,
-      date: new Date().toLocaleString(),
-      avatar: Math.random() > 0.5 ? '🦁' : '🐯' /* Random avatar */
+      avatar: Math.random() > 0.5 ? '🦁' : '🐯'
     };
 
-    /* Add new entry to the TOP of the list */
-    setEntries([newEntry, ...entries]);
-    
-    /* Clear inputs */
-    setName('');
-    setMessage('');
+    try {
+      const res = await fetch('http://localhost:5000/api/guestbook', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newEntry)
+      });
+
+      if (!res.ok) throw new Error('Server rejected the message.');
+
+      const savedEntry = await res.json();
+      
+      // Update UI immediately
+      setEntries([savedEntry, ...entries]);
+      setName('');
+      setMessage('');
+      setStatus('SUCCESS');
+
+      // Reset success message after 3 seconds
+      setTimeout(() => setStatus('IDLE'), 3000);
+
+    } catch (err) {
+      setStatus('ERROR');
+      setErrorMsg(err.message);
+    }
   };
 
-  const handleDelete = (id) => {
-    const confirm = window.confirm("ADMIN ACTION: Delete this entry?");
-    if (confirm) {
-      setEntries(entries.filter(entry => entry.id !== id));
+  // 3. DELETE (DELETE): Remove from Database
+  const handleDelete = async (id) => {
+    if(!window.confirm("ADMIN: Delete this entry permanently?")) return;
+
+    try {
+      await fetch(`http://localhost:5000/api/guestbook/${id}`, {
+        method: 'DELETE'
+      });
+      // Remove from UI
+      setEntries(entries.filter(entry => entry._id !== id)); // Mongo uses _id, not id
+    } catch (err) {
+      alert("Failed to delete entry.");
     }
   }
 
   return (
     <div className="w-full h-full overflow-y-auto bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] bg-black text-white p-4 font-mono">
       
-      {/* FLASHY HEADER */}
       <div className="text-center mb-8">
         <h1 className="text-4xl md:text-6xl font-bold text-yellow-400 animate-pulse font-retro tracking-widest drop-shadow-[4px_4px_0px_red]">
           ✎ SIGN MY GUESTBOOK ✎
         </h1>
         <div className="mt-2 text-cyan-300 text-sm">
-          Let us know which Big Cat is your favorite!!!
+          Powered by MongoDB & Express
         </div>
         <div className="w-full h-1 bg-gradient-to-r from-red-500 via-green-500 to-blue-500 my-4"></div>
       </div>
@@ -93,19 +124,29 @@ const Guestbook = () => {
                 />
               </div>
 
+              {/* DYNAMIC BUTTON BASED ON STATUS */}
               <button 
                 type="submit"
-                className="bg-gray-300 text-black font-bold py-2 border-t-2 border-l-2 border-white border-b-2 border-r-2 border-gray-800 active:border-t-gray-800 active:border-l-gray-800 active:border-b-white active:border-r-white active:translate-y-1"
+                disabled={status === 'LOADING'}
+                className={`
+                  font-bold py-2 border-t-2 border-l-2 border-white border-b-2 border-r-2 border-gray-800 active:translate-y-1
+                  ${status === 'LOADING' ? 'bg-gray-400 cursor-wait' : 'bg-gray-300 hover:bg-gray-200 text-black'}
+                  ${status === 'SUCCESS' ? '!bg-green-500 !text-white' : ''}
+                  ${status === 'ERROR' ? '!bg-red-500 !text-white' : ''}
+                `}
               >
-                💾 SIGN GUESTBOOK
+                {status === 'IDLE' && '💾 SIGN GUESTBOOK'}
+                {status === 'LOADING' && 'UPLOADING...'}
+                {status === 'SUCCESS' && '✅ SENT!'}
+                {status === 'ERROR' && '❌ ERROR'}
               </button>
-            </form>
-          </div>
 
-          <div className="mt-8 text-center">
-            <img src="https://media.tenor.com/On7kvXwcxQIAAAAj/spinning-star-star.gif" className="inline-block w-8 mx-2" />
-            <img src="https://media.tenor.com/On7kvXwcxQIAAAAj/spinning-star-star.gif" className="inline-block w-8 mx-2" />
-            <img src="https://media.tenor.com/On7kvXwcxQIAAAAj/spinning-star-star.gif" className="inline-block w-8 mx-2" />
+              {status === 'ERROR' && (
+                <div className="text-red-600 text-xs font-bold bg-white p-1 border border-red-600">
+                  {errorMsg}
+                </div>
+              )}
+            </form>
           </div>
         </div>
 
@@ -115,37 +156,36 @@ const Guestbook = () => {
             
             {entries.length === 0 ? (
               <div className="text-center text-gray-400 mt-20">
-                <p>No entries yet...</p>
-                <p className="animate-blink">BE THE FIRST!</p>
+                <p>Connecting to Database...</p>
+                <p className="animate-blink">...OR NO ENTRIES YET</p>
               </div>
             ) : (
               <div className="space-y-6">
                 {entries.map((entry) => (
-                  <div key={entry.id} className="bg-yellow-100 text-black border-2 border-black shadow-[8px_8px_0px_rgba(255,255,255,0.5)] p-2 relative">
-                    {/* Retro "Tape" at top */}
-                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-32 h-6 bg-gray-400/50 rotate-1"></div>
+                  <div key={entry._id} className="bg-yellow-100 text-black border-2 border-black shadow-[8px_8px_0px_rgba(255,255,255,0.5)] p-2 relative group">
                     
                     <div className="flex justify-between items-start border-b border-black/20 pb-2 mb-2">
                       <div className="flex items-center gap-2">
                         <span className="text-2xl bg-white border border-black rounded p-1">{entry.avatar}</span>
                         <div>
                           <span className="font-bold text-blue-800 block leading-none">{entry.name}</span>
-                          <span className="text-[10px] text-gray-500 font-sans">{entry.date}</span>
+                          <span className="text-[10px] text-gray-500 font-sans">
+                            {new Date(entry.createdAt).toLocaleString()}
+                          </span>
                         </div>
                       </div>
-                      <span className="text-xs text-gray-400 font-mono">#{entry.id.toString().slice(-4)}</span>
                     </div>
                     
                     <p className="font-serif text-lg leading-tight break-words">
                       {entry.message}
                     </p>
 
-                    {/* Admin Delete Button (Just for show/functionality) */}
+                    {/* DELETE BUTTON (MongoDB _id) */}
                     <button 
-                      onClick={() => handleDelete(entry.id)}
-                      className="absolute bottom-1 right-1 text-[10px] text-red-500 hover:bg-red-200 px-1 border border-transparent hover:border-red-500 cursor-pointer"
+                      onClick={() => handleDelete(entry._id)}
+                      className="absolute bottom-1 right-1 text-[10px] text-red-500 hover:bg-red-200 px-1 border border-transparent hover:border-red-500 cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
                     >
-                      [del]
+                      [delete]
                     </button>
                   </div>
                 ))}
