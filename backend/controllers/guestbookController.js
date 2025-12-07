@@ -45,4 +45,31 @@ const deleteEntry = async (req, res) => {
   }
 };
 
-module.exports = { getEntries, addEntry, deleteEntry };
+// @desc    Update an entry
+// @route   PUT /api/guestbook/:id
+const updateEntry = async (req, res) => {
+  try {
+    const { message } = req.body; // We only allow editing the message, not the name
+    
+    if (!message) {
+      return res.status(400).json({ message: 'Message cannot be empty' });
+    }
+
+    // findByIdAndUpdate(id, data, options)
+    const updatedEntry = await GuestbookEntry.findByIdAndUpdate(
+      req.params.id,
+      { message },
+      { new: true } // Return the updated version, not the old one
+    );
+
+    if (!updatedEntry) {
+      return res.status(404).json({ message: 'Entry not found' });
+    }
+
+    res.json(updatedEntry);
+  } catch (error) {
+    res.status(500).json({ message: 'Update failed' });
+  }
+};
+
+module.exports = { getEntries, addEntry, deleteEntry, updateEntry };
