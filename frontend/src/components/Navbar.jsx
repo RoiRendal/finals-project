@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { speciesList } from '../data/moreCats';
+// REMOVED: import { speciesList } from '../data/moreCats'; 
 
-const Navbar = ({ setPage, activePage }) => {
+// ADD: speciesList prop here
+const Navbar = ({ setPage, activePage, speciesList }) => {
   const [searchTerm, setSearchTerm] = useState("");
 
-  /* Filter the list based on what the user types */
   const filteredSpecies = speciesList.filter(animal => 
     animal.navLabel.toLowerCase().includes(searchTerm.toLowerCase()) || 
     animal.name.toLowerCase().includes(searchTerm.toLowerCase())
@@ -13,6 +13,7 @@ const Navbar = ({ setPage, activePage }) => {
   return (
     <aside className="w-full md:w-64 bg-[url('https://www.transparenttextures.com/patterns/diagmonds-light.png')] bg-blue-100 border-b-4 md:border-b-0 md:border-r-4 border-black p-4 flex flex-col gap-3 shrink-0 h-auto max-h-48 md:max-h-full md:h-full overflow-y-auto">
       
+      {/* ... (Header and Static Links remain the same) ... */}
       <div className="text-center border-4 border-double border-blue-800 bg-yellow-300 p-2 mb-2 rotate-1 shadow-lg">
         <h2 className="font-bold text-red-600 text-xl animate-pulse">NAVIGATION</h2>
       </div>
@@ -37,12 +38,12 @@ const Navbar = ({ setPage, activePage }) => {
         />
       </div>
 
-      {/* RENDER FILTERED LIST */}
+      {/* RENDER FILTERED LIST (Now using props) */}
       <div className="flex flex-col gap-2">
         {filteredSpecies.length > 0 ? (
           filteredSpecies.map((animal) => (
             <NavButton
-              key={animal.id}
+              key={animal.id} // Ensure your DB objects have unique IDs
               label={animal.navLabel}
               onClick={() => setPage(animal.id)}
               isActive={activePage === animal.id}
@@ -58,6 +59,7 @@ const Navbar = ({ setPage, activePage }) => {
 
       <div className="text-center text-blue-500 font-bold my-1 tracking-widest text-xs">~*~ EXTRAS ~*~</div>
 
+      {/* ... (Rest of Extras buttons remain the same) ... */}
       <NavButton 
         label="❓ TRIVIA QUIZ" 
         onClick={() => setPage('quiz')} 
@@ -91,6 +93,7 @@ const Navbar = ({ setPage, activePage }) => {
   );
 };
 
+// ... (NavButton helper remains the same) ...
 const NavButton = ({ label, onClick, isActive, color }) => (
   <button
     onClick={onClick}
