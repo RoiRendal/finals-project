@@ -29,11 +29,13 @@ const speciesData = [
           "Bite Force": "1,000 PSI (Approx)"
         }
       },
+      // --- ETYMOLOGY ---
       { type: 'header', text: 'Etymology' },
       {
         type: 'paragraph',
         text: 'The English word "lion" is derived via Anglo-Norman "liun" from Latin "leonem". The Hebrew word "lavi" may also be related. The generic name Panthera is traceable to the classical Latin word "panthēra".'
       },
+      // --- DESCRIPTION ---
       { type: 'header', text: 'Description' },
       {
         type: 'paragraph',
@@ -58,6 +60,7 @@ const speciesData = [
         type: 'paragraph',
         text: 'The white lion is a rare morph with a genetic condition called leucism, caused by a double recessive allele. It is NOT albino; it has normal pigmentation in the eyes and skin.'
       },
+      // --- BEHAVIOR ---
       { type: 'header', text: 'Behavior & Ecology' },
       {
         type: 'paragraph',
@@ -77,6 +80,7 @@ const speciesData = [
         text: 'Groups of female lions usually hunt together. Adult males often compete to keep or gain membership in the pride.',
         source: 'Wikipedia (2025)'
       },
+      // --- HUNTING ---
       { type: 'header', text: 'Hunting & Diet' },
       {
         type: 'paragraph',
@@ -94,6 +98,7 @@ const speciesData = [
         type: 'paragraph',
         text: 'Lions are not known for stamina. They run quickly only in short bursts (up to 80 km/h) and must get close to their prey before attacking.'
       },
+      // --- MAN EATING ---
       { type: 'header', text: 'Man-Eaters' },
       {
         type: 'warning',
@@ -107,6 +112,7 @@ const speciesData = [
         type: 'paragraph',
         text: 'In 1898, two lions terrorized workers building the Uganda Railway in Kenya. Over nine months, they killed 28 officially recorded workers. These lions were eventually killed by Lt. Col. John Henry Patterson.'
       },
+      // --- CULTURAL ---
       { type: 'header', text: 'Cultural Significance' },
       {
         type: 'paragraph',
@@ -146,11 +152,15 @@ const speciesData = [
           "Jump Height": "up to 10 m (33 ft) horizontally"
         }
       },
+      
+      // --- ETYMOLOGY ---
       { type: 'header', text: 'Etymology' },
       {
         type: 'paragraph',
         text: 'The name "tiger" derives from the Old English "tigras", which comes from the Latin "tigris". Since ancient times, the word has been suggested to originate from the Persian word for "arrow", referring to the animal\'s speed.'
       },
+
+      // --- APPEARANCE ---
       { type: 'header', text: 'Appearance & Anatomy' },
       {
         type: 'paragraph',
@@ -166,6 +176,8 @@ const speciesData = [
         text: 'The stripes are advantageous for camouflage in vegetation with vertical patterns of light and shade, such as tall grass. Prey species like deer are often colour-blind and perceive the orange tiger as green.',
         source: 'Fourier Analysis Study (2018)'
       },
+
+      // --- COLOR VARIATIONS ---
       { type: 'sub-header', text: 'Color Variations' },
       {
         type: 'paragraph',
@@ -179,6 +191,8 @@ const speciesData = [
         type: 'paragraph',
         text: 'White tigers are virtually non-existent in the wild today (only 0.001% of wild tigers carry the gene). Almost all captive white tigers are results of severe inbreeding, often leading to health defects like crossed eyes and spinal deformities.'
       },
+
+      // --- BEHAVIOR ---
       { type: 'header', text: 'Behavior & Ecology' },
       {
         type: 'paragraph',
@@ -189,6 +203,8 @@ const speciesData = [
         type: 'paragraph',
         text: 'Tigers love water! They are powerful swimmers and have been recorded crossing rivers as wide as 8 km (5 miles). They often bathe in pools to cool off during the heat of the day.'
       },
+
+      // --- HUNTING ---
       { type: 'header', text: 'Hunting & Diet' },
       {
         type: 'paragraph',
@@ -204,6 +220,8 @@ const speciesData = [
             'Occasionally: Leopards, Bears, and Crocodiles'
         ]
       },
+
+      // --- MAN EATERS ---
       { type: 'header', text: 'Attacks on Humans' },
       {
         type: 'warning',
@@ -217,6 +235,8 @@ const speciesData = [
         type: 'paragraph',
         text: 'The most infamous case is the "Champawat Tiger", a female tiger in the early 20th century responsible for an estimated 436 deaths in Nepal and India before being stopped by Jim Corbett. She was found to have broken teeth, preventing her from hunting natural prey.'
       },
+
+      // --- CULTURE ---
       { type: 'header', text: 'Cultural Impact' },
       {
         type: 'paragraph',
@@ -243,92 +263,106 @@ const speciesData = [
     content: [
       {
         type: 'intro',
-        text: 'The cheetah (Acinonyx jubatus) is a large cat native to Africa and central Iran. It is the fastest land animal, capable of running at 93 to 104 km/h (58 to 65 mph). Unlike other big cats, it has a light build, long thin legs, and a long tail.'
+        text: 'The cheetah (Acinonyx jubatus) is a large cat native to Africa and central Iran. It is the fastest land animal, capable of running at 93 to 104 km/h (58 to 65 mph). Unlike other big cats, it has a slender body, deep chest, and semi-retractable claws.'
       },
       {
         type: 'stats',
         data: {
           "Conservation Status": "Vulnerable (IUCN)",
-          "Population (Wild)": "Approx. 6,517 (2021 Est.)",
-          "Top Speed": "104 km/h (Recorded)",
+          "Population": "~6,517 (2021 Estimate)",
+          "Top Speed": "93 – 104 km/h (Recorded)",
           "Acceleration": "0 to 97 km/h in 3 seconds",
           "Weight": "21 – 65 kg (46 – 143 lb)",
-          "Claws": "Semi-retractable (Dog-like)"
+          "Stride Length": "7 m (23 ft) at full speed"
         }
       },
+
+      // --- ETYMOLOGY ---
       { type: 'header', text: 'Etymology' },
       {
         type: 'paragraph',
-        text: 'The name "cheetah" is derived from the Hindustani/Hindi word "chita", which comes from the Sanskrit "citra-ya", meaning "variegated", "adorned", or "painted".'
+        text: 'The name "cheetah" comes from the Hindustani word "chita" or "cī-tā", meaning "variegated", "adorned", or "painted". The scientific name *Acinonyx* means "immobile nails", referring to its unique claws.'
       },
-      {
-        type: 'paragraph',
-        text: 'The scientific name "Acinonyx" comes from Greek, meaning "immobile nails", referring to the cheetah\'s inability to fully retract its claws.'
-      },
+
+      // --- ANATOMY FOR SPEED ---
       { type: 'header', text: 'Built for Speed' },
       {
         type: 'paragraph',
-        text: 'Every part of the cheetah is specialized for speed. It has a flexible spine that acts like a spring, large nasal passages to inhale huge amounts of air, and an enlarged heart and lungs.'
+        text: 'Every part of the cheetah is specialized for speed. It has a light, streamlined body, long thin legs, and a flexible spine that acts like a spring.'
       },
       {
         type: 'list',
-        title: 'Aerodynamic Features',
+        title: 'Aerodynamic Adaptations',
         items: [
             'Semi-retractable claws: Work like running spikes for traction.',
             'Long Tail: Acts as a rudder for sharp turns at high speed.',
-            'Small Head: Reduces wind resistance.',
-            'Black "Tear Marks": Help absorb sunlight and reduce glare.'
+            'Large Nostrils & Lungs: Allow massive air intake during a chase.',
+            'Tear Streaks: Black lines from eyes to mouth reduce glare from the sun.'
         ]
       },
       {
         type: 'quote',
-        text: 'Cheetahs can increase their speed by 10 km/h in a single stride. During a sprint, they spend more than half the time with all four limbs in the air.',
-        source: 'Journal of Experimental Biology'
+        text: 'The cheetah can decelerate dramatically, slowing down from 58 km/h to 14 km/h in just three strides to follow the twists and turns of its prey.',
+        source: 'Nature Journal (2013)'
       },
-      { type: 'sub-header', text: 'The "King Cheetah"' },
+
+      // --- GENETICS & MORPHS ---
+      { type: 'header', text: 'Genetics' },
       {
         type: 'paragraph',
-        text: 'The King Cheetah is a rare mutation (not a separate species) with cream-coloured fur marked with large, blotchy spots and three dark, wide stripes extending from the neck to the tail.'
+        text: 'Cheetahs have unusually low genetic variability due to a population bottleneck that occurred 10,000 years ago. This makes them highly susceptible to disease and complicates breeding in captivity.'
       },
+      { type: 'sub-header', text: 'The King Cheetah' },
       {
         type: 'paragraph',
-        text: 'Historically, it was thought to be a cross between a leopard and a hyena (known as "nsuifisi" in Zimbabwe). The pattern is caused by a recessive gene, the same one responsible for the "tabby" pattern in house cats.'
+        text: 'The "King Cheetah" is a rare mutation with cream-coloured fur and large, blotchy spots that merge into stripes on the back. It was once thought to be a separate species (*Acinonyx rex*) but is actually a recessive genetic trait.'
       },
+
+      // --- BEHAVIOR ---
       { type: 'header', text: 'Behavior & Ecology' },
       {
         type: 'paragraph',
-        text: 'Uniquely among felids, cheetah males are social while females are solitary. Males often form life-long groups called "coalitions" (usually brothers) to defend territory.'
+        text: 'Unlike lions and leopards, cheetahs are diurnal (active during the day). They hunt at dawn and dusk to avoid competition with larger predators like lions and hyenas, who often steal their kills.'
       },
       {
-        type: 'warning',
-        text: 'VULNERABILITY: PREDATION RISK'
-      },
+        type: 'sub-header', text: 'Social Structure' },
       {
         type: 'paragraph',
-        text: 'Cheetahs are low in the pecking order. Lions and Hyenas frequently steal their kills (kleptoparasitism) and kill cheetah cubs. To avoid this, cheetahs hunt during the day (diurnal) while other predators sleep.'
+        text: 'Females are solitary (unless raising cubs). Males, however, are social! They form groups called "coalitions", usually consisting of brothers from the same litter, which they maintain for life.'
       },
+
+      // --- HUNTING ---
       { type: 'header', text: 'Hunting Strategy' },
       {
         type: 'paragraph',
-        text: 'The cheetah is a pursuit predator. It stalks prey within 60–100 meters before launching a sprint. The chase typically lasts only 20–60 seconds.'
+        text: 'Cheetahs rely on sight rather than smell. They stalk prey to within 60–100 meters before launching a high-speed chase. The average chase lasts only 37.9 seconds.'
+      },
+      {
+        type: 'warning',
+        text: 'MYTH BUSTER: OVERHEATING'
       },
       {
         type: 'paragraph',
-        text: 'It trips the prey using its sharp dewclaw (a "hook" on the front leg) and then kills it via strangulation. It must eat quickly before larger predators arrive.'
+        text: 'It was long believed that cheetahs abandon hunts because their brains overheat. New studies (2013) suggest they stop because they simply decide the prey has escaped or to recover energy, not necessarily due to thermal limits.'
       },
+
+      // --- HISTORY WITH HUMANS ---
       { type: 'header', text: 'History with Humans' },
       {
         type: 'paragraph',
-        text: 'Cheetahs are less aggressive than other big cats and have been tamed since antiquity. In Ancient Egypt, they were kept as pets. The Mughal Emperor Akbar the Great (16th Century) kept 1,000 cheetahs for hunting antelopes.'
+        text: 'The cheetah shows little aggression toward humans and can be tamed easily. Ancient Egyptians kept them as pets.'
       },
       {
         type: 'paragraph',
-        text: 'Because they breed very poorly in captivity, these "hunting leopards" were constantly taken from the wild, leading to population crashes in Asia.'
+        text: 'In India and the Arabian Peninsula, they were known as "Hunting Leopards" and were trained by royalty to hunt antelopes. The Mughal emperor Akbar the Great (16th century) reportedly owned 1,000 cheetahs.'
       },
-      { type: 'sub-header', text: 'The Asiatic Cheetah' },
       {
-        type: 'paragraph',
-        text: 'Once common across India and the Middle East, the Asiatic Cheetah is now Critically Endangered. As of 2022, only about 12 individuals were estimated to survive in the central deserts of Iran.'
+        type: 'stats',
+        data: {
+          "Historical Range": "Africa, Middle East, India",
+          "Current Range": "Fragmented Africa, Central Iran",
+          "Extinct In": "India (Wild population declared extinct in 1952)"
+        }
       }
     ]
   },
@@ -353,21 +387,30 @@ const speciesData = [
           "Diet": "85+ species including Caimans & Turtles"
         }
       },
+
+      // --- ETYMOLOGY ---
       { type: 'header', text: 'Etymology' },
       {
         type: 'paragraph',
         text: 'The word "jaguar" comes from the Tupi-Guarani word "yaguara", which translates to "wild beast that overcomes its prey at a bound".'
       },
+
+      // --- APPEARANCE ---
       { type: 'header', text: 'Appearance & Anatomy' },
       {
         type: 'paragraph',
         text: 'Jaguars are often confused with leopards, but they are stockier, more muscular, and have a shorter tail. The key difference is in the spots: Jaguar "rosettes" have smaller spots *inside* the rings, whereas leopards do not.'
       },
-      { type: 'sub-header', text: 'The "Black Panther"' },
+      {
+        type: 'sub-header',
+        text: 'The "Black Panther"'
+      },
       {
         type: 'paragraph',
         text: 'Melanism (black coat) is more common in jaguars than other cats (about 6% of the population). They are popularly called "black panthers". However, they are not a separate species, and if you look closely in the sunlight, you can still see their spots!'
       },
+
+      // --- HUNTING ---
       { type: 'header', text: 'Hunting: The Skull Crusher' },
       {
         type: 'warning',
@@ -386,6 +429,8 @@ const speciesData = [
         type: 'paragraph',
         text: 'They are also excellent swimmers. Unlike most cats who avoid water, jaguars will dive into rivers to hunt fish or attack anacondas.'
       },
+
+      // --- ECOLOGY ---
       { type: 'header', text: 'Behavior & Habitat' },
       {
         type: 'paragraph',
@@ -395,6 +440,8 @@ const speciesData = [
         type: 'paragraph',
         text: 'Historically, their range extended into the Southwestern United States (Arizona, New Mexico, Texas). The last female in the US was shot in 1963, but male jaguars (like the famous "El Jefe") are occasionally spotted crossing the border from Mexico.'
       },
+
+      // --- CULTURE ---
       { type: 'header', text: 'Cultural Significance' },
       {
         type: 'paragraph',
