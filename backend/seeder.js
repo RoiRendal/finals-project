@@ -13,6 +13,8 @@ const speciesData = [
     scientificName: 'Panthera leo',
     navLabel: '🦁 The Lion',
     emoji: '🦁',
+    imageName: 'lion', 
+    imageCredit: 'By © Giles Laurent, gileslaurent.com, License CC BY-SA, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=151312926',
     content: [
       {
         type: 'intro',
@@ -136,6 +138,8 @@ const speciesData = [
     scientificName: 'Panthera tigris',
     navLabel: '🐯 The Tiger',
     emoji: '🐯',
+    imageName: 'tiger',
+    imageCredit: 'By Charles James Sharp, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=88142663',
     content: [
       {
         type: 'intro',
@@ -260,6 +264,8 @@ const speciesData = [
     scientificName: 'Acinonyx jubatus',
     navLabel: '🐆 The Cheetah',
     emoji: '🐆',
+    imageName: 'cheetah',
+    imageCredit: 'By AfricanConservation - Own work, photo taken at Working with Wildlife, CC BY-SA 4.0, https://commons.wikimedia.org/w/index.php?curid=144450685',
     content: [
       {
         type: 'intro',
@@ -372,6 +378,8 @@ const speciesData = [
     scientificName: 'Panthera onca',
     navLabel: '🐆 The Jaguar',
     emoji: '🐆',
+    imageName: 'jaguar',
+    imageCredit: 'By USFWS - U.S. Fish and Wildlife Service Digital Library System, Public Domain, https://commons.wikimedia.org/w/index.php?curid=314152',
     content: [
       {
         type: 'intro',

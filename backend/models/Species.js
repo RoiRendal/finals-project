@@ -6,6 +6,8 @@ const SpeciesSchema = new mongoose.Schema({
   scientificName: { type: String },
   navLabel: { type: String, required: true },         // e.g., '🦁 The Lion'
   emoji: { type: String },
+  imageName: { type: String },  // e.g., 'lion' (to map to the frontend import)
+  imageCredit: { type: String }, // e.g., 'Photo by National Geographic'
   
   // The 'content' field is an array of flexible objects
   // This matches your 'moreCats.js' structure exactly.

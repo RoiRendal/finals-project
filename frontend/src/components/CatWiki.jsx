@@ -1,9 +1,22 @@
 import { useRef, useEffect } from 'react';
 
+// 1. IMPORT THE IMAGES
+import lionPic from '../assets/cats/wiki_images/lion.png';
+import tigerPic from '../assets/cats/wiki_images/tiger.png';
+import jaguarPic from '../assets/cats/wiki_images/jaguar.png';
+import cheetahPic from '../assets/cats/wiki_images/cheetah.png';
+
+// 2. CREATE A MAPPING OBJECT
+const wikiImageMap = {
+  lion: lionPic,
+  tiger: tigerPic,
+  jaguar: jaguarPic,
+  cheetah: cheetahPic
+};
+
 const CatWiki = ({ data }) => {
   const topRef = useRef(null);
 
-  // Scroll to top when data changes
   useEffect(() => {
     if (topRef.current) {
       topRef.current.scrollTop = 0;
@@ -11,13 +24,12 @@ const CatWiki = ({ data }) => {
   }, [data.id]);
 
   const makeId = (text) => text.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
-
-  // --- NEW LOGIC: EXTRACT STATUS DYNAMICALLY ---
-  // 1. Find the block with type 'stats'
   const statsBlock = data.content.find(block => block.type === 'stats');
-  
-  // 2. Get the specific text, or default to 'UNKNOWN' if missing
   const conservationStatus = statsBlock?.data["Conservation Status"] || "UNKNOWN";
+
+  // 3. RESOLVE THE IMAGE
+  // If the database has an imageName, look it up in our map. Otherwise fallback to null.
+  const mainImage = data.imageName ? wikiImageMap[data.imageName] : null;
 
   return (
     <div 
@@ -25,7 +37,6 @@ const CatWiki = ({ data }) => {
       className="w-full h-full overflow-y-auto bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] bg-white scroll-smooth relative"
     >
       
-      {/* 1. UPDATED DYNAMIC MARQUEE */}
       <div className="bg-black text-green-400 border-b-4 border-black p-1 overflow-hidden whitespace-nowrap shrink-0 sticky top-0 z-50 shadow-md">
         <div className="animate-marquee font-mono text-sm">
           +++ ACCESSING ARCHIVE: {data.name.toUpperCase()} +++ STATUS: {conservationStatus.toUpperCase()} +++ SOURCE: WIKIPEDIA_PDF_DEC_2025.TXT +++
@@ -34,14 +45,35 @@ const CatWiki = ({ data }) => {
 
       <div className="p-4 md:p-8 max-w-7xl mx-auto">
         
-        
+        {/* TITLE SECTION UPDATED */}
         <div className="flex flex-col md:flex-row gap-6 items-center mb-8 border-b-4 border-double border-gray-400 pb-6">
-          <div className="relative group">
-            <div className="text-8xl md:text-9xl bg-gradient-to-br from-yellow-200 to-white border-4 border-black shadow-[8px_8px_0px_maroon] p-4 rotate-3 transition-transform group-hover:rotate-0">
-              {data.emoji}
-            </div>
-            <div className="absolute -bottom-2 -right-2 bg-red-600 text-white text-xs px-2 border border-black font-mono animate-bounce">
-              NEW!
+
+          {/* 4. REPLACE EMOJI WITH REAL PHOTO FRAME */}
+          <div className="relative group shrink-0">
+            <div className="bg-gray-200 border-4 border-outset border-gray-400 p-2 shadow-[8px_8px_0px_black] rotate-2 transition-transform group-hover:rotate-0">
+              
+              {/* Image Container (Keep as is) */}
+              <div className="border-2 border-inset border-gray-500 bg-black w-64 h-48 md:w-80 md:h-64 flex items-center justify-center overflow-hidden relative">
+                {mainImage ? (
+                  <img 
+                    src={mainImage} 
+                    alt={data.name} 
+                    className="w-full h-full object-cover" 
+                  />
+                ) : (
+                  <span className="text-6xl">{data.emoji}</span>
+                )}
+                
+                {/* "Rec" Overlay */}
+                <div className="absolute top-2 left-2 text-red-500 font-mono text-xs animate-pulse">● REC</div>
+              </div>
+
+              {/* CAPTION / ATTRIBUTION - FIXED WIDTH */}
+              {/* Added: w-64 md:w-80 break-words p-1 */}
+              <div className="text-center font-mono text-[10px] mt-1 text-gray-600 bg-white border border-gray-300 w-64 md:w-80 break-words p-1 leading-tight">
+                {data.imageCredit || "Image Not Found"}
+              </div>
+
             </div>
           </div>
           
@@ -61,20 +93,19 @@ const CatWiki = ({ data }) => {
           </div>
         </div>
 
-        {/* 3. TWO-COLUMN LAYOUT (Text Left, Sticky TOC Right) */}
+        {/* ... Rest of the component (Two Column Layout) ... */}
         <div className="flex flex-col xl:flex-row gap-8 relative">
           
-          {/* COLUMN A: MAIN CONTENT (Takes up remaining space) */}
           <div className="flex-1 order-2 xl:order-1 space-y-6 text-gray-800 min-w-0">
             {data.content.map((block, index) => {
               switch (block.type) {
+                // ... (Keep all your existing switch cases: intro, header, stats, etc.) ...
                 case 'intro':
                   return (
                     <div key={index} className="first-letter:text-5xl first-letter:font-bold first-letter:float-left first-letter:mr-2 first-letter:text-red-800 font-serif text-lg leading-relaxed text-justify mb-6">
                       {block.text}
                     </div>
                   );
-
                 case 'header':
                   return (
                     <div key={index} id={makeId(block.text)} className="mt-12 mb-4 scroll-mt-24 border-b-4 border-gray-800">
@@ -83,21 +114,18 @@ const CatWiki = ({ data }) => {
                       </h2>
                     </div>
                   );
-
                 case 'sub-header':
                   return (
                     <h3 key={index} className="text-xl font-bold text-black mt-6 mb-2 font-mono bg-gray-200 inline-block px-2 border-l-4 border-gray-500 shadow-sm">
                       {block.text}
                     </h3>
                   );
-
                 case 'paragraph':
                   return (
                     <p key={index} className="text-justify font-sans leading-7 mb-2 text-sm md:text-base">
                       {block.text}
                     </p>
                   );
-
                 case 'quote':
                   return (
                     <blockquote key={index} className="bg-white border-4 border-double border-blue-800 p-4 my-4 font-serif italic text-gray-700 text-center shadow-[6px_6px_0px_rgba(0,0,0,0.2)]">
@@ -105,7 +133,6 @@ const CatWiki = ({ data }) => {
                       {block.source && <div className="text-xs font-bold not-italic mt-2 text-red-800">SOURCE: {block.source}</div>}
                     </blockquote>
                   );
-
                 case 'warning':
                   return (
                     <div key={index} className="bg-red-100 border-2 border-red-600 p-2 my-4 flex gap-4 items-center animate-pulse shadow-[4px_4px_0px_red]">
@@ -113,7 +140,6 @@ const CatWiki = ({ data }) => {
                       <div className="font-bold text-red-900 text-sm font-mono">{block.text}</div>
                     </div>
                   );
-
                 case 'stats':
                   return (
                     <div key={index} className="bg-[#c0c0c0] border-t-2 border-l-2 border-white border-b-2 border-r-2 border-black p-1 my-6 shadow-lg max-w-md mx-auto">
@@ -132,7 +158,6 @@ const CatWiki = ({ data }) => {
                       </table>
                     </div>
                   );
-
                 case 'list':
                   return (
                     <div key={index} className="bg-yellow-50 border-2 border-black p-4 ml-4 md:ml-8 shadow-[4px_4px_0px_black]">
@@ -149,7 +174,7 @@ const CatWiki = ({ data }) => {
             })}
           </div>
 
-          {/* COLUMN B: STICKY TOC (On Desktop) */}
+          {/* ... (Keep the Sticky TOC) ... */}
           <div className="xl:w-64 shrink-0 order-1 xl:order-2">
             <div className="sticky top-12">
                <div className="bg-[#FFFFCC] border-2 border-blue-800 p-2 shadow-[8px_8px_0px_rgba(0,0,0,0.5)]">
@@ -177,12 +202,19 @@ const CatWiki = ({ data }) => {
               </div>
             </div>
           </div>
-
         </div>
+
+        {/* 5. NEW ATTRIBUTION FOOTER */}
+        <div className="mt-12 p-4 border-t-2 border-gray-400 bg-gray-100 text-center font-mono text-xs text-gray-500">
+           <p>MEDIA ATTRIBUTION: {data.imageCredit}</p>
+           <p>CONTENT SOURCE: Wikipedia Archives (Dec 2025)</p>
+           <p>PAGE GENERATED BY: BIG_CATS_FAN_CLUB.EXE</p>
+        </div>
+
       </div>
       
       {/* Footer Nav */}
-      <div className="text-center py-8 bg-gray-100 border-t-2 border-gray-400 mt-8">
+      <div className="text-center py-8 bg-gray-100 border-t-2 border-gray-400 mt-0">
         <button 
           onClick={() => topRef.current.scrollTo({ top: 0, behavior: 'smooth' })} 
           className="text-blue-800 font-bold hover:bg-yellow-300 px-4 py-1 border-2 border-blue-800 shadow-[4px_4px_0px_black] active:translate-y-1 active:shadow-none transition-all"
