@@ -1,11 +1,15 @@
 import { useState, useEffect } from 'react';
+
+// COMPONENTS (Reusable UI parts)
 import Layout from './components/Layout';
 import Navbar from './components/Navbar';
-import Welcome from './components/Welcome';
-import CatWiki from './components/CatWiki';
-import Quiz from './components/Quiz';
-import PhotoGallery from './components/PhotoGallery';
-import Guestbook from './components/Guestbook';
+
+// PAGES (The main views)
+import Welcome from './pages/Welcome';         
+import CatWiki from './pages/CatWiki';         
+import Quiz from './pages/Quiz';               
+import PhotoGallery from './pages/PhotoGallery'; 
+import Guestbook from './pages/Guestbook';     
 
 function App() {
   const [activePage, setActivePage] = useState('home');
